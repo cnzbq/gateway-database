@@ -1,0 +1,13 @@
+services:
+  app:
+    container_name: gateway_api
+    image: gateway_api:0.0.1
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai #设置时区
+    volumes:
+      - ./gateway/data:/app/data/   #数据卷挂载
+      - ./gateway/logs:/app/logs/   #数据卷挂载
